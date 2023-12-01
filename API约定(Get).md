@@ -62,9 +62,11 @@ order_type: {default, date_d, date_a, like_a, like_d, rate_a, rate_d, comment_cn
 * dislike int 反对数
 * date string 日期
 * cost float 人均消费
+* liked_users_id int[]
+* disliked_users_id int[]
 
 ### place
-* place_id int 商户信息
+* place_id int 商户信息 
 * place_name string 商户名
 * avg_rate int 平均评分
 * avg_cost float 平均消费
