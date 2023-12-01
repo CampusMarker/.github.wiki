@@ -4,12 +4,35 @@
 * level int 等级
 * school_id int 学校id
 * show_shool bool 是否显示学校信息
+* register_date string 注册日期
+* certificated bool 是否已认证
 
 ### /user/{user_id}/comments?page={page_num}&per_page={cnt_per_page}
 * cnt int 评论总数
 * page_num int 第几页
 * cnt_per_page int 每页多少个评论
 * data comment[] 评论
+
+### /place?tags=tag1,tag2,...&page={page_num}&per_page={cnt_per_page}&order_by={order_type}
+获取具有以上tag的商家列表
+* 
+
+### /place/{place_id}/info
+* place_id int 商户信息
+* place_name string 商户名
+* avg_rate int 平均评分
+* address string 地点
+* tag tag[] 标签
+
+### /place/{place_id}/comments?page={page_num}&per_page={cnt_per_page}&order_by={order_type}
+* cnt int 评论总数
+* page_num int 第几页
+* cnt_per_page int 每页多少个评论
+* data comment[] 评论
+
+order_type: {default, date_d, like_d, rate_a, rate_d}
+
+### /place/search
 
 
 ## schemas
@@ -19,6 +42,8 @@
 * level int 等级
 * school_id int 学校id
 * show_shool bool 是否显示学校信息
+* register_date string 注册日期
+* certificated bool 是否已认证
 
 ### comment
 * comment_id int 评论id
@@ -30,4 +55,11 @@
 * like int 赞同数
 * dislike int 反对数
 * date string 日期
+
+### tag
+* tag_id int tag id
+* name string 名字
+* type int 类型
+
+### pagination
 
