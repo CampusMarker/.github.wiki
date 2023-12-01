@@ -93,24 +93,24 @@ response 的 body直接就是数据，不要做多余的包装。错误实例：
 {"success":true, "data":{"id":1, "name":"周伯通"} }
 针对不同操作，服务器向用户返回的结果应该符合以下规范。
 
-GET    /collection：返回资源对象的列表（数组）
-GET    /collection/resource：返回单个资源对象
-POST   /collection：返回新生成的资源对象
-PUT    /collection/resource：返回完整的资源对象
-PATCH  /collection/resource：返回完整的资源对象
-DELETE /collection/resource：返回一个空文档
+* GET    /collection：返回资源对象的列表（数组）
+* GET    /collection/resource：返回单个资源对象
+* POST   /collection：返回新生成的资源对象
+* PUT    /collection/resource：返回完整的资源对象
+* PATCH  /collection/resource：返回完整的资源对象
+* DELETE /collection/resource：返回一个空文档
 ### 发生错误时，不要返回 200 状态码
 
 有一种不恰当的做法是，即使发生错误，也返回200状态码，把错误信息放在数据体里面，就像下面这样。
 
-{"status": "failure", "data": { "error": "Expected at least two items in list."} }
+`{"status": "failure", "data": { "error": "Expected at least two items in list."} }`
 正确的做法是，状态码反映发生的错误，具体的错误信息放在数据体里面返回。下面是一个例子。
 
-HTTP/1.1 400 Bad Request
-Content-Type: application/json
-{
-  "error": "Invalid payoad.",
-  "detail": {
-    "surname": "This field is required."
-  }
-}
+`HTTP/1.1 400 Bad Request`
+`Content-Type: application/json`
+`{`
+  `"error": "Invalid payoad.",`
+  `"detail": {`
+    `"surname": "This field is required."`
+  `}`
+`}`
