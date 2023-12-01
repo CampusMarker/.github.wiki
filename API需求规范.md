@@ -106,11 +106,14 @@ response 的 body直接就是数据，不要做多余的包装。错误实例：
 `{"status": "failure", "data": { "error": "Expected at least two items in list."} }`
 正确的做法是，状态码反映发生的错误，具体的错误信息放在数据体里面返回。下面是一个例子。
 
-`HTTP/1.1 400 Bad Request`
-`Content-Type: application/json`
-`{`
-  `"error": "Invalid payoad.",`
-  `"detail": {`
-    `"surname": "This field is required."`
-  `}`
-`}`
+
+```
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+{
+  "error": "Invalid payoad.",
+  "detail": {
+    "surname": "This field is required."
+  }
+}
+```
